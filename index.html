@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kafes sayı bulmacası</title>
+<meta name="claude:search" content="Türkçe, KenKen (Calcudoku) tarzı sayı bulmacası oyunu. 3×3'ten 9×9'a giderek zorlaşan 300 bölüm, on kuş dünyası, her gün üç yeni bulmaca ve üç görev, takvim, seri, serbest oyun, notlar, geri alma ve açıklamalı ipuçları var. Kanarya sarısı zeminde, renkli kafesli tahtalar ve çizilmiş kuşlar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="KenKen tarzı sayı bulmacası: giderek zorlaşan 300 bölüm, her gün üç yeni bulmaca ve üç görev.">
+<meta property="og:title" content="Kafes sayı bulmacası">
+<meta property="og:description" content="Giderek zorlaşan 300 bölüm, her gün üç yeni bulmaca ve üç görev.">
+<meta property="og:image" content="https://realserdar.github.io/kafes/icon-512.png">
+<meta property="og:url" content="https://realserdar.github.io/kafes/">
+<meta name="theme-color" content="#ffd02e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f0e2b" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kafes">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-32.png" sizes="32x32">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="in">
+  <a class="brand" href="#bolumler">Kafes</a>
+  <nav aria-label="Ana menü"><a href="#bolumler">Bölümler</a><a href="#gunluk">Günlük</a><a href="#serbest">Serbest</a><a href="#nasil">Kurallar</a></nav>
+  <span class="purse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 15C6 13 5 11 5 9a7 7 0 0 1 14 0c0 2-1 4-3.500 6Z"/></svg><span id="purse"></span></span>
+</header>
+<main id="app"></main>
+<footer class="in">KenKen tarzında bağımsız bir oyundur. KenKen, sahibinin tescilli markasıdır.</footer>
+<dialog id="win" aria-labelledby="wt"></dialog>
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script src="birds.js"></script>
+<script src="app.js"></script>
+<script>if (self === top && 'serviceWorker' in navigator && /(\.github\.io|^localhost)$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>
