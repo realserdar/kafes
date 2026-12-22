@@ -31,7 +31,7 @@ function merge(o) {
   }
   S.used = Math.max(S.used, +o.used || 0);
 }
-const day = k => S.days[k] ||= { on: false, p: [0, 0, 0], c: {} };
+const day = k => S.days[k] || (S.days[k] = { on: false, p: [0, 0, 0], c: {} });
 const peek = k => S.days[k] || { on: false, p: [0, 0, 0], c: {} };
 const canon = v => Array.isArray(v) ? '[' + v.map(canon) + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => k + ':' + canon(v[k])) + '}' : String(v);
 
@@ -115,11 +115,11 @@ const shape = (n, z) => n === 3 ? { sizes: [.2, .6, .2], singles: 3, ops: OPS }
   : { sizes: [.07, .53, .4], singles: z === 'kolay' ? 4 : 3, ops: z === 'kolay' && n < 5 ? '+−' : OPS };
 const pcache = {};
 function generated(name, n, z) {
-  return pcache[name] ||= (() => {
+  return pcache[name] || (pcache[name] = (() => {
     const r = Engine.rng(Engine.hash('kafes-' + name));
     const l = Array.from({ length: 24 }, () => Engine.make(n, shape(n, z), r)).filter(Boolean).sort((a, b) => a.score - b.score);
     return l[Math.floor(l.length * { kolay: .15, orta: .5, zor: .8 }[z])];
-  })();
+  })());
 }
 const dsize = k => { const d = toDate(k).getDay(); return d === 0 || d === 6 ? [5, 6, 7] : [4, 5, 6]; };
 function load(h) {
@@ -169,7 +169,7 @@ const stars = s => `<span class="st" role="img" aria-label="${s} yıldız">${[1,
 let world = 0, dsel = '', msel = '', dseen = '';
 function home() {
   const [w, i] = nextLevel(), q = BIRDS[w - 1], started = G[`bolum-${w}-${i}`], all = Object.values(S.lv).filter(x => x.s).length;
-  world ||= w;
+  world = world || w;
   const td = tdone(today());
   app.innerHTML = `<section class="in hero"><div class="txt"><h1>${q.ad}, bölüm ${i}</h1>
     <p>Kafesleri doğru doldur, kuşu serbest bırak. On kuş, 300 bölüm: 3×3 ile başlar, 9×9 ile biter.</p>
@@ -394,7 +394,7 @@ function check() {
   win.innerHTML = `<div class="pic">${birdSvg(c.bird, 'fly')}</div><h2 id="wt">${freed ? `${c.bird.ad} özgür!` : 'Çözdün!'}</h2>${stars(s)}<p>Süren ${mmss(t)}${rec ? ', yeni rekor' : ''}. ${s === 3 ? 'Üç yıldızın üçü de senin.' : [c.h && `${c.h} ipucu aldın`, !fast && `hedef süre ${mmss(par(c.p))} idi`].filter(Boolean).join(', ').replace(/^./, x => x.toLocaleUpperCase('tr')) + '.'}</p>
   ${news.length ? `<ul>${news.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<div class="row">${next}<a class="btn alt" href="${c.back}">${c.kind === 'lv' ? 'Bölümler' : 'Geri dön'}</a></div>`;
   const wn = $('#wn'); if (wn) wn.onclick = () => fresher(c.n, c.z);
-  setTimeout(() => { if (cur === c) win.showModal(); }, 350);
+  setTimeout(() => { if (cur !== c) return; win.showModal ? win.showModal() : win.setAttribute('open', ''); }, 350);
 }
 win.addEventListener('close', () => { if (cur?.over && location.hash.slice(1) === cur.key) location.hash = cur.back; });
 addEventListener('keydown', e => {
@@ -419,7 +419,7 @@ addEventListener('keydown', e => {
 /* ---------- yönlendirme ---------- */
 function route() {
   keep(); clearInterval(tick); cur = null;
-  if (win.open) win.close();
+  if (win.open || win.hasAttribute('open')) win.close ? win.close() : win.removeAttribute('open');
   const h = location.hash.slice(1), q = load(h), v = q ? '' : h === 'gunluk' ? h : h === 'serbest' ? h : h === 'nasil' ? h : 'bolumler';
   document.querySelectorAll('nav a').forEach(a => { const on = a.hash === '#' + v || (q && a.hash === q.back); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   document.body.classList.toggle('playing', !!q);

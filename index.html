@@ -19,7 +19,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="in">
@@ -27,12 +27,13 @@
   <nav aria-label="Ana menü"><a href="#bolumler">Bölümler</a><a href="#gunluk">Günlük</a><a href="#serbest">Serbest</a><a href="#nasil">Kurallar</a></nav>
   <span class="purse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 15C6 13 5 11 5 9a7 7 0 0 1 14 0c0 2-1 4-3.500 6Z"/></svg><span id="purse"></span></span>
 </header>
-<main id="app"></main>
+<main id="app"><p class="in" id="wait">Oyun yükleniyor…</p></main>
+<script>addEventListener('error', function (e) { var w = document.getElementById('wait'); if (w) w.textContent = 'Oyun açılamadı: ' + (e.message || 'dosya yüklenemedi') + '. Sayfayı yenilemeyi dene.'; }, true);</script>
 <dialog id="win" aria-labelledby="wt"></dialog>
-<script src="engine.js"></script>
-<script src="levels.js"></script>
-<script src="birds.js"></script>
-<script src="app.js"></script>
+<script src="engine.js?v=3"></script>
+<script src="levels.js?v=3"></script>
+<script src="birds.js?v=3"></script>
+<script src="app.js?v=3"></script>
 <script>if (self === top && 'serviceWorker' in navigator && /(\.github\.io|^localhost)$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>
