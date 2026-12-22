@@ -426,6 +426,8 @@ function route() {
   q ? play(q) : ({ gunluk: daily, serbest: free, nasil: rules }[v] || home)();
   purse(); scrollTo(0, 0);
 }
+// iPhone'da iki parmakla ve çift dokunuşla yakınlaşmayı kapat
+for (const t of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(t, e => e.preventDefault(), { passive: false });
 addEventListener('hashchange', route);
 addEventListener('pagehide', keep);
 document.addEventListener('visibilitychange', () => { if (document.hidden) keep(); else if (!cur) route(); });
